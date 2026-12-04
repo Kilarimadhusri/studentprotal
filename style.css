@@ -1,0 +1,203 @@
+
+/* CSS Variables */
+:root {
+    --primary-color: #198754;
+    --bg-color: #f4f7f5;
+    --card-bg: white;
+    --text-color: #222;
+    --border-color: #ddd;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --primary-color: #45c98a;
+    --bg-color: #181818;
+    --card-bg: #292929;
+    --text-color: white;
+    --border-color: #444;
+    --shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.4s, color 0.4s;
+}
+
+/* Header */
+header {
+    background: var(--card-bg);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: var(--shadow);
+}
+
+header h2 {
+    color: var(--primary-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Buttons */
+button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+/* Dashboard Cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 25px;
+    max-width: 1100px;
+    margin: auto;
+
+    /* Container Query */
+    container-type: inline-size;
+}
+
+.card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear 0.8s ease forwards;
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Animation */
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* :has() Selector */
+.card:has(.badge) {
+    border-left: 5px solid var(--primary-color);
+}
+
+.badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.card h2 {
+    margin: 20px 0 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Container Queries */
+@container (max-width: 600px) {
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    margin-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+        transform: none;
+    }
+}
